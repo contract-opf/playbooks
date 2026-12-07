@@ -1,0 +1,82 @@
+name: Correction or takedown request
+description: Ask for a published playbook to be corrected or removed.
+title: "[correction/takedown] "
+labels: ["correction-takedown"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Do not include confidential information,
+        counterparty names, people's names, or quotations of the text you want
+        removed.
+
+        If describing the problem would itself disclose confidential or
+        identifying information, **do not open this issue.** Write instead to
+        the private contact address: `PRIVATE-CONTACT-TBD`. Say only which
+        playbook, and that you need to report confidential content.
+
+        Response times are in CONTRIBUTION-POLICY.md section 5: acknowledgement
+        within 2 business days; for a credible claim of identifying,
+        confidential or privileged content, removal from the site and the
+        default branch within 5 business days, before the claim is decided;
+        other corrections decided within 30 days.
+
+        Nothing in this form or in our response is legal advice.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you asking for?
+      options:
+        - Takedown — the playbook identifies a counterparty
+        - Takedown — the playbook contains confidential or privileged material
+        - Takedown — the contributor was not authorized to publish it
+        - Correction — metadata is wrong (author, dates, jurisdiction, source, licence)
+        - Correction — the notice is missing or altered
+        - Correction — other
+    validations:
+      required: true
+  - type: input
+    id: playbook
+    attributes:
+      label: Which playbook?
+      description: The directory name (for example `playbooks/mutual-nda-discloser`) or the published page URL.
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Where in the playbook?
+      description: >-
+        Point to the location without quoting it: a clause type, a deal id
+        (`deal-07`), a precedent id, or a JSON path. Do not paste the text.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why
+      description: >-
+        Explain the problem in general terms. For a takedown, say what kind of
+        information is exposed (for example "a person's name", "an institution
+        can be identified from the combination of state and program"), not
+        what the information is.
+    validations:
+      required: true
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: Your relationship to the playbook
+      options:
+        - I am the contributor
+        - I represent the originating organization
+        - I am, or represent, a party to an underlying agreement
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue contains no confidential information and no counterparty or personal names.
+          required: true

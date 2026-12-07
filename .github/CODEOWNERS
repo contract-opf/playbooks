@@ -1,0 +1,17 @@
+# DRAFT, pending GC sign-off.
+#
+# Every path requires the General Counsel's approval. Takes effect only when
+# branch protection on main enables "Require review from Code Owners".
+# The last matching pattern wins, so the catch-all comes first.
+
+*                         @LegalMarc
+
+# Playbooks, policy, licence and schema: GC approval, stated explicitly so a
+# later catch-all change cannot silently drop it.
+/playbooks/               @LegalMarc
+/PLAYBOOK-POLICY.md       @LegalMarc
+/CONTRIBUTION-POLICY.md   @LegalMarc
+/CONTRIBUTING.md          @LegalMarc
+/LICENSE                  @LegalMarc
+/schema/                  @LegalMarc
+/.github/                 @LegalMarc
