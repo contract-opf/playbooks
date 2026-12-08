@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Contribute a playbook anonymously
+    url: https://github.com/contract-opf/playbooks#call-for-playbooks
+    about: GitHub requests are public. To stay anonymous, write to the maintainers at the address in the call for playbooks instead.
