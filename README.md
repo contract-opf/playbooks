@@ -15,7 +15,7 @@ has conceded, and what it has refused, clause by clause.
 - **No technical skill needed.** The maintainers will work with anyone willing
   to contribute one, step by step.
 - **We have the tools.** The project has tools to build a playbook from your
-  own negotiated agreements, and to produce a separate external version for
+  own negotiated agreements, and to produce a separate public version for
   publication.
 - **You keep the full version.** If you work with us and contribute, you keep
   your own private playbook, built from all of your data, for your own use.
@@ -23,15 +23,15 @@ has conceded, and what it has refused, clause by clause.
 - **All we ask in return** is that you publish the de-identified (anonymized)
   version.
 - **You can stay anonymous.** We accept anonymous submissions. We will not
-  publish your name or your organization's as the author, so even the
-  de-identified playbook is not tied back to you or your company.
+  publish your name or your organization's as the author. The playbook's
+  content is also checked for details that point back to you (see below).
 
-The external version is produced with the project's tools and a
-maintainer-assisted review. The tools do not catch everything on their own,
+The public version is produced with the project's tools and a review the
+maintainers carry out with you. The tools do not catch everything on their own,
 so before anything is published you confirm that it contains nothing that
 identifies you, your organization or anyone you negotiated with.
 
-**Get in touch:** write to `CONTACT-ADDRESS-TBD`. If you use GitHub, you can
+**Get in touch:** write to legalmmarc@gmail.com. If you use GitHub, you can
 also [ask to contribute a playbook](https://github.com/contract-opf/playbooks/issues/new?template=contribute-a-playbook.yml);
 GitHub requests are public, so write to us instead if you want to stay
 anonymous. [CONTRIBUTING.md](CONTRIBUTING.md) explains what happens next.
@@ -149,7 +149,7 @@ signed.
   contributing, including the contributor statement.
 - To ask for a correction or for a playbook to be taken down, use the
   [Correction or takedown request](https://github.com/contract-opf/playbooks/issues/new?template=correction-or-takedown.yml)
-  form, or write to `CONTACT-ADDRESS-TBD` if the request is itself sensitive.
+  form, or write to legalmmarc@gmail.com if the request is itself sensitive.
 
 ---
 

@@ -1,6 +1,6 @@
 # Contribution policy
 
-Approved by the maintainers, [DATE — the maintainers fill this in on approval].
+Approved by the maintainers, 8 December 2026.
 
 This policy sets the terms for every contribution to this project: a new
 playbook, a new version of one, a correction, or a change to a playbook's
@@ -67,9 +67,9 @@ version to be published, with the project's tools and with the maintainers'
 help, and it contains nothing described in 3.4. The tools assist that review;
 they do not replace it, and this confirmation is yours.
 
-3.6 **No system settings or secrets.** The contribution contains no settings
-or instructions for running the playbook inside a particular system, and no
-passwords, access keys or internal system addresses.
+3.6 **No system settings or secrets.** The contribution contains no
+technical settings for the software that runs a playbook, and no passwords,
+access keys or internal system addresses.
 
 3.7 **Accurate details.** The details PLAYBOOK-POLICY.md Part 2 requires
 (author, agreement type, intended user, jurisdiction, dates, source, licence)
@@ -85,8 +85,9 @@ promptly, through the correction and takedown process in section 6.
 
 ## 4. Licence, and how you confirm
 
-4.1 You license your contribution under the Creative Commons Attribution 4.0
-International License (CC BY 4.0), the licence of this project. Contributions
+4.1 You license your contribution, or confirm that the organization that
+owns it licenses it, under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0), the licence of this project. Contributions
 come in under the same licence they go out under. There is no separate
 contributor licence agreement, and you give no indemnity.
 
@@ -117,27 +118,44 @@ and which side the organization usually takes. Every part of that description
 is optional, and it never includes anything that would identify you or your
 organization.
 
-5.3 CC BY 4.0 lets a licensor choose how it is credited, and ask that a
-credit be removed (CC BY 4.0, §3(a)(1)(A)(i) and §3(a)(3)). Choosing to
-contribute anonymously is that choice.
+5.3 Under CC BY 4.0 a reuser must keep a credit only if the licensor
+supplies one, in the manner the licensor asks (§3(a)(1)(A)(i)), and must
+remove it if the licensor asks (§3(a)(3)). An anonymous contribution supplies
+no name, and no copyright notice naming you or your organization.
 
 5.4 **The private record.** The maintainers keep a private record of who
-submitted each playbook and how to reach them. It is used only to handle
-corrections, takedown requests and questions about the contribution, and to
-hold the contributor accountable for the contributor statement. It is never
-published, and the maintainers will not disclose it unless the law requires
-them to.
+submitted each anonymous playbook and how to reach them. It is kept for
+takedowns and correspondence about the contribution, and for nothing else.
+It is never published. It may be disclosed only:
+
+- to a successor maintainer who is bound by this section;
+- with the contributor's consent; or
+- where the law requires it.
+
+It is kept while the playbook is published and for 3 years after, then
+deleted.
 
 5.5 Pull requests on GitHub are public and show the account that opens them.
 To stay anonymous, work through the maintainers, who will submit the playbook
 on your behalf.
+
+5.6 **Fingerprints of the source agreements.** A playbook normally records a
+digital fingerprint (a SHA-256 hash) of each source agreement and standard
+form it was built from. Anyone holding an identical copy of one of those
+files can compute the same fingerprint, and a counterparty holds a copy of
+every agreement it signed and every form it was sent, so a single match could
+identify the contributor. An anonymous playbook is therefore published
+without these fingerprints. The contributor keeps them in their private
+version, and the maintainers remove them during the review with the
+contributor. Where the format requires a fingerprint, the maintainers remove
+or replace it by whatever means the format allows.
 
 ## 6. Corrections and takedown
 
 6.1 Anyone may ask for a correction or takedown, using the **Correction or
 takedown request** form on GitHub. If the request itself would reveal
 confidential or identifying information, do not use the public form. Write to
-the maintainers at `CONTACT-ADDRESS-TBD` instead.
+the maintainers at legalmmarc@gmail.com instead.
 
 6.2 The maintainers acknowledge a request within **2 business days**.
 

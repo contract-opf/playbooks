@@ -17,7 +17,7 @@ who want to prepare a submission themselves.
 
 ## 1. Talk to us
 
-Write to the maintainers at `CONTACT-ADDRESS-TBD`. Tell us, in general terms,
+Write to the maintainers at legalmmarc@gmail.com. Tell us, in general terms,
 what type of agreement you have negotiated and roughly how many. Do not send
 any agreements or confidential material at this stage.
 
@@ -30,15 +30,15 @@ if you want to stay anonymous.
 
 1. **We agree the scope.** Which agreement type, which side you usually take,
    and whether you want to be named or anonymous.
-2. **We build your private playbook.** The project's tools read a set of your
+2. **We build your private playbook together.** The project's tools read a set of your
    negotiated agreements (the signed copies and the drafts exchanged along the
    way) and build a playbook from them: for each clause, what you usually sign,
    what you have conceded, and what you have refused, each point tied to the
    agreement it came from. This full version is yours to keep and use. It is
    never published.
 3. **We prepare the public version.** From the private playbook, the
-   project's tools and a review assisted by the maintainers produce a separate,
-   de-identified version for publication. Section 3 explains what the tools do
+   project's tools and a review the maintainers carry out with you produce a
+   separate, de-identified public version. Section 3 explains what the tools do
    and what still has to be checked by people.
 4. **You check it and confirm.** You read the public version and confirm the
    contributor statement (section 4), including that it contains nothing that
@@ -50,30 +50,26 @@ if you want to stay anonymous.
 **Where your agreements go.** The tools run on a computer you control. Some
 steps use an AI model (Anthropic's Claude) through your own Claude account,
 which means parts of your agreements are sent to that service. Check that your
-organization's policies allow this, as you would for any AI tool. If you would
-like the maintainers to handle any part of the work themselves, we will agree
-how, and on what terms, before you share anything.
+organization's policies allow this, as you would for any AI tool. The
+maintainers guide you through setting the tools up and running them, so your
+agreements need not leave your organization (apart from that AI service). If
+you would like the maintainers to handle any part of the work themselves, we
+will agree how, and on what terms, before you share anything.
 
 ## 3. What the tools do, and what they do not
 
-The project's tools do four things towards a publishable version:
-
-- **Replace counterparty names.** When the agreements are read, the names of
-  the counterparties you list are replaced with neutral labels
-  ("Counterparty-1", "the Institution").
-- **Check for leftover names.** A required check searches the finished
-  playbook for any trace of those listed names.
-- **Remove links to your files.** References to where your documents are
-  stored are removed before publication, and the playbook's summary section is
-  rebuilt after any edit so that it matches the edited text.
-- **Mark the public version.** The published file is marked as the public
-  version of the playbook.
+The project's tools replace the counterparty names you list (with neutral
+labels such as "Counterparty-1") and check for any trace of them. The
+maintainers then take the remaining publication steps with you: removing
+references to where your files are stored, updating the playbook's short
+summary to match any edits, and marking the file as the public version.
 
 There is no single command that turns a private playbook into a publishable
-one. The tools catch only the names you tell them about. They do not catch
-people's names, addresses, contact details, contract numbers,
-institution-specific names (schools, departments, programs, sites), or
-details that identify someone only in combination. Those are found by reading,
+one. The tools catch only the counterparty names you tell them about. They
+do not catch your own organization's name or its affiliates' names, people's
+names, addresses, contact details, contract numbers, institution-specific
+names (schools, departments, programs, sites), or details that identify
+someone only in combination. Those are found by reading,
 which the maintainers do with you. The final confirmation that nothing
 identifying remains is yours (contributor statement, 3.5).
 
@@ -107,14 +103,30 @@ You may contribute anonymously. If you do:
   whether to include any of it;
 - the maintainers submit the playbook on your behalf, so your GitHub account
   (if you have one) does not appear;
+- the playbook is published without the digital fingerprints of your source
+  agreements and standard forms (see below);
 - the maintainers keep a private record of who you are and how to reach you,
-  used only for corrections, takedown requests and questions about your
-  contribution. It is never published, and is not disclosed unless the law
-  requires it (CONTRIBUTION-POLICY.md section 5).
+  used only for takedowns and correspondence about your contribution. It is
+  never published. It is disclosed only to a successor maintainer bound by the
+  same rules, with your consent, or where the law requires it, and it is
+  deleted three years after the playbook stops being published
+  (CONTRIBUTION-POLICY.md 5.4).
+
+**Fingerprints.** A playbook normally records a digital fingerprint (a
+SHA-256 hash) of every source agreement and standard form it was built from,
+so that someone holding the original file can confirm a citation. Anyone who
+holds an identical copy can compute the same fingerprint, and a counterparty
+holds a copy of every agreement it signed with you and of the forms you sent
+it. Matching a single fingerprint would show it whose playbook this is. So an
+anonymous playbook is published without them. You keep the fingerprints in
+your private version, and the maintainers remove them from the public version
+during the review with you. Where the format requires a fingerprint, the
+maintainers remove or replace it by whatever means the format allows.
 
 Anonymity in the credit line only helps if the playbook's content does not
 point back to you, which is why the review in section 3 also looks for
-details that identify your own organization.
+details that identify your own organization, and why the fingerprints are
+removed.
 
 ## What the maintainers check
 
@@ -152,7 +164,8 @@ The maintainers may also decline a contribution for any other reason
 Use the
 [Correction or takedown request](https://github.com/contract-opf/playbooks/issues/new?template=correction-or-takedown.yml)
 form. If the request itself would reveal confidential or identifying
-information, write to `CONTACT-ADDRESS-TBD` instead. Response times are in
+information, write to legalmmarc@gmail.com instead. If you are the anonymous contributor
+of a playbook, always write rather than use the form. Response times are in
 CONTRIBUTION-POLICY.md section 6.
 
 ---
@@ -221,9 +234,11 @@ credentials, hostnames, account identifiers or internal paths.
 
 ### D. De-identification steps
 
-The engine pseudonymizes only the counterparty names registered in
-`provenance.known_entities`, when the corpus is read ("born-safe"), and has no
-command that anonymizes a playbook for public release. Before you submit:
+The engine pseudonymizes only the counterparty names listed under
+`provenance.known_entities` in the engine's `playbook.config.yaml` (a setting
+of the engine, not a field of this repository's `provenance.json`), when the
+corpus is read ("born-safe"), and has no command that anonymizes a playbook
+for public release. Before you submit:
 
 1. Run the engine's residue check (`find_residue`, in
    `playbook_engine/entity_registry.py`; documented in the
@@ -232,13 +247,24 @@ command that anonymizes a playbook for public release. Before you submit:
 2. Scrub by hand what it does not cover: people's names, e-mail addresses,
    phone numbers, postal addresses, URLs, file paths, contract numbers,
    institution-specific names, and, for an anonymous contribution, anything
-   naming your own organization or its affiliates. Use labelled placeholders
-   (`[name]`, `[address redacted]`, `[redacted]`).
+   naming your own organization or its affiliates (including `perspective.party`
+   and `baseline.template_ref.source`). Use labelled placeholders (`[name]`,
+   `[address redacted]`, `[redacted]`).
 3. Use neutral deal ids (`deal-01`, …) and coarsen signing dates to the month.
 4. Strip `corpus.documents[].source_uri` (the OPF publication rule) and set
    `x_publication.profile` to `"public"`.
-5. Re-derive the digest and recompute the content hash (B.3 and B.4).
-6. Record what you did in the `anonymization` block of `provenance.json`.
+5. For an anonymous contribution, remove the source fingerprints (section 5):
+   `corpus.documents[].version_files`, `corpus.snapshot` (its
+   `manifest_hash` is computed from them) and `baseline.template_ref.sha256`
+   are optional in OPF 0.6 and are removed. A `baseline.prior_templates[].sha256`
+   is required by the format (spec §3.4 and `playbook validate`) for any
+   supplied former form the playbook cites; the maintainers remove or replace
+   it by whatever means the format allows. Then re-derive `provenance_index`,
+   which repeats the fingerprints and must equal its recomputation.
+6. Re-derive the digest and recompute the content hash (B.3 and B.4). There
+   is no single engine command for this step; the maintainers can do it with
+   you.
+7. Record what you did in the `anonymization` block of `provenance.json`.
 
 ### E. The pull request
 

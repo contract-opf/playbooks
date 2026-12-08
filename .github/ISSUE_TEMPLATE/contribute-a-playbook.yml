@@ -14,7 +14,7 @@ body:
         and do not attach agreements.
 
         **Want to stay anonymous?** Do not use this form. Write to the
-        maintainers at `CONTACT-ADDRESS-TBD` instead.
+        maintainers at `legalmmarc@gmail.com` instead.
 
         How contributing works, and what you keep: see
         [CONTRIBUTING.md](https://github.com/contract-opf/playbooks/blob/main/CONTRIBUTING.md).
@@ -46,12 +46,10 @@ body:
     id: credit
     attributes:
       label: How would you like to be credited?
-      description: You can change your mind before anything is published.
+      description: If you might want to stay anonymous, close this form and write to the maintainers instead. A public request cannot be made anonymous later.
       options:
-        - Anonymously (please continue the conversation privately)
         - Named, as an organization
         - Named, as an individual
-        - Not sure yet
     validations:
       required: true
   - type: textarea

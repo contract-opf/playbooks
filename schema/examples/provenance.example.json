@@ -87,21 +87,22 @@
       ]
     },
     "source_uri_stripped": true,
+    "source_fingerprints": "removed",
     "deal_ids_neutral": true,
     "dates_coarsened_to": "month",
     "derived_sections_recomputed": true,
     "no_bundle_content": true,
     "maintainer_assisted": true,
     "contributor_confirmed_nothing_identifying": true,
-    "recorded_on": "2026-11-21"
+    "recorded_on": "2026-12-09"
   },
   "submission": {
-    "submitted_on": "2026-11-21",
+    "submitted_on": "2026-12-09",
     "channel": "through-the-maintainers",
     "contributor_statement": {
       "confirmed": true,
       "method": "in-writing",
-      "confirmed_on": "2026-11-21",
+      "confirmed_on": "2026-12-09",
       "policy_version": "2026-12-08"
     },
     "private_record_kept": true
@@ -111,7 +112,7 @@
   },
   "change_history": [
     {
-      "date": "2026-11-21",
+      "date": "2026-12-09",
       "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
       "summary": "First submission."
     }

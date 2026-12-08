@@ -1,9 +1,9 @@
 # Playbook publication policy
 
-First adopted 8 September 2026. Approved by the maintainers, as amended
-(Part 4.4), 28 October 2026. Amended (Parts 2, 4.4 and 5: anonymous
-authorship) and approved by the maintainers, [DATE — the maintainers fill this
-in on approval].
+First adopted 8 September 2026. Amended 28 October 2026 (Part 4.4) and
+8 December 2026 (Parts 2, 4.4 and 5: anonymous authorship).
+
+Approved by the maintainers, 8 December 2026.
 
 Every playbook published in this repository carries the notice in Part 1 and
 the metadata in Part 2. Contributions are reviewed against Part 4.
@@ -69,8 +69,8 @@ state what was changed.
 organization. It may carry a short, optional, non-identifying description of
 the organization (for example its sector, a broad size band, and which side it
 usually takes). It is not ownerless: the maintainers keep a private record of
-who submitted it, for corrections, takedown and accountability. That record is
-never published.
+who submitted it, for takedowns and correspondence. That record is never
+published.
 
 ## Part 3 — Licensing, and what it does not do
 

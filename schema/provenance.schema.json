@@ -412,6 +412,7 @@
         "residue_check",
         "manual_scrub",
         "source_uri_stripped",
+        "source_fingerprints",
         "deal_ids_neutral",
         "dates_coarsened_to",
         "derived_sections_recomputed",
@@ -518,6 +519,14 @@
           "const": true,
           "description": "No corpus.documents[].source_uri or other DMS path remains (OPF spec, publication rule)."
         },
+        "source_fingerprints": {
+          "enum": [
+            "published",
+            "removed",
+            "removed-or-replaced-as-format-allows"
+          ],
+          "description": "What happened to the SHA-256 fingerprints of the source agreements and standard forms (corpus.documents[].version_files, corpus.snapshot.manifest_hash, baseline.template_ref.sha256, baseline.prior_templates[].sha256, and their copies in provenance_index). published: kept. removed: all removed. removed-or-replaced-as-format-allows: removed, except where OPF 0.6 requires one (a cited supplied former form's baseline.prior_templates[].sha256), which the maintainers removed or replaced by whatever means the format allows. Never 'published' for an anonymous author (CONTRIBUTION-POLICY.md 5.6): anyone holding an identical copy of a source file could match its fingerprint."
+        },
         "deal_ids_neutral": {
           "const": true
         },
@@ -613,7 +622,7 @@
         },
         "private_record_kept": {
           "const": true,
-          "description": "The maintainers hold a private record of who submitted this playbook, for corrections, takedown and accountability. That record is never published and is not part of this file."
+          "description": "The maintainers hold a private record of who submitted this playbook, for takedowns and correspondence (CONTRIBUTION-POLICY.md 5.4). It is never published, is not part of this file, and is deleted 3 years after the playbook stops being published."
         }
       }
     },
@@ -766,5 +775,39 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "author": {
+            "properties": {
+              "kind": {
+                "const": "anonymous"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          }
+        },
+        "required": [
+          "author"
+        ]
+      },
+      "then": {
+        "properties": {
+          "anonymization": {
+            "properties": {
+              "source_fingerprints": {
+                "not": {
+                  "const": "published"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
