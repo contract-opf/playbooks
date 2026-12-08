@@ -1,25 +1,56 @@
 <!--
-Before you open this pull request, read CONTRIBUTING.md and
-CONTRIBUTION-POLICY.md. By opening it you accept CONTRIBUTION-POLICY.md.
+This pull request is public, and so are the branch name and every commit
+message. Do not put counterparty names, people's names or anything else
+identifying in any of them.
 
-Do not put counterparty names, people's names, or anything else identifying in
-this description, the branch name, or commit messages. They are public.
+To contribute anonymously, do not open a pull request yourself: write to the
+maintainers (see the call for playbooks in README.md) and they will submit it
+for you.
+
+By submitting, you accept CONTRIBUTION-POLICY.md. CONTRIBUTING.md explains the
+steps.
 -->
 
 ## What this pull request does
 
 - [ ] Adds a new playbook
 - [ ] Adds a new version of an existing playbook
-- [ ] Corrects a playbook or its metadata
+- [ ] Corrects a playbook or its details
 - [ ] Other (explain):
 
-Playbook directory: `playbooks/<slug>/`
+Playbook: `playbooks/<slug>/`
 
-Summary (agreement type, side, source, and for a new version what changed and why):
+In a few sentences: the agreement type, which side the playbook is for, where
+its positions came from, and, for a new version, what changed and why.
 
-## Contributor checklist
+## Contributor statement
 
-Tick every box that applies. If you cannot tick one, say why below it.
+- [ ] I have read the contribution policy. Each statement in its section 3 is
+      true for this contribution, and I license it under CC BY 4.0.
+
+(If a maintainer is submitting on a contributor's behalf, tick this only if
+the contributor has confirmed the statement in writing, and record that in
+`provenance.json`.)
+
+## Contributor checks
+
+Tick every box that applies. If you cannot tick one, say why beneath it.
+
+**Notice and details (PLAYBOOK-POLICY.md Parts 1 and 2)**
+- [ ] The playbook's README opens with the Part 1 notice, unmodified.
+- [ ] The README gives every Part 2 detail: author (or "Anonymous contributor"), agreement type, intended user, jurisdiction, current as of, last reviewed, change history, source, licence.
+- [ ] If adapted from another playbook: that playbook is named and the changes are stated.
+
+**Nothing identifying (PLAYBOOK-POLICY.md Part 4.4)**
+- [ ] I have read the version to be published, and it identifies no counterparty, directly or in combination.
+- [ ] If anonymous: it identifies neither me nor my organization, and `provenance.json` holds no name, e-mail address or GitHub account.
+- [ ] The playbook's title, folder and file names, this description and the commit messages identify no one.
+
+**Framing (PLAYBOOK-POLICY.md Part 4.5)**
+- [ ] Nothing presents the playbook as general legal guidance or contradicts the Part 1 notice.
+
+<details>
+<summary><strong>For technical contributors</strong>: format and de-identification checks (CONTRIBUTING.md appendix)</summary>
 
 **Loadable**
 - [ ] `opf_version` is `0.6` and `digest_version` is `5`.
@@ -28,41 +59,31 @@ Tick every box that applies. If you cannot tick one, say why below it.
 - [ ] `playbook.digest.json` equals the document's `digest` section.
 - [ ] `provenance.json` validates against `schema/provenance.schema.json`, and its OPF version, digest version, content hash, agreement type id and engine version match the document.
 
-**Notice and metadata (PLAYBOOK-POLICY.md Parts 1 and 2)**
-- [ ] The README opens with the Part 1 notice, unmodified.
-- [ ] The README carries every Part 2 field: author or originating organization, intended agreement type, intended user, jurisdictional scope, current as of, last reviewed, version and change history, source, licence.
-- [ ] If adapted: the source playbook is named and the changes are stated.
-
-**De-identification (PLAYBOOK-POLICY.md Part 4.4)**
+**De-identification**
 - [ ] The engine's residue check (`find_residue`) reports no residue over `playbook.opf.json` and `index.html`.
-- [ ] I scrubbed by hand what that check does not cover: people's names, contact details, addresses, URLs, file paths, contract numbers, institution-specific names.
+- [ ] I scrubbed by hand what that check does not cover: people's names, contact details, addresses, URLs, file paths, contract numbers, institution-specific names (and, if anonymous, my own organization's names).
 - [ ] Deal ids are neutral and signing dates are coarsened.
-- [ ] No `source_uri` or other document-system path remains.
-- [ ] The slug, file names, branch name, commit messages and this description identify no counterparty.
+- [ ] No `source_uri` or other document-system path remains, and `x_publication.profile` is `"public"`.
 
 **Not bundle content**
-- [ ] The document contains no model, retrieval, prompting or threshold settings; no output or leakage contract; no release, activation or rollback record; no credentials or internal paths, including in `x_*` keys.
+- [ ] No model, retrieval, prompting or threshold settings; no output or leakage contract; no release, activation or rollback record; no credentials or internal paths, including in `x_*` keys.
 - [ ] I am not submitting the corpus, source agreements, standard-form files, judge queues, verdict files or an alias map.
 
-**Framing (PLAYBOOK-POLICY.md Part 4.5)**
-- [ ] Nothing in the README or the posture presents the playbook as general legal guidance or contradicts the Part 1 notice.
-
-**Licence and warranties**
-- [ ] I license this contribution under CC BY 4.0.
-- [ ] Every commit carries a `Signed-off-by:` line.
-- [ ] Each warranty in CONTRIBUTION-POLICY.md section 3 is true for this contribution, including that I am authorized to publish it.
+</details>
 
 ## Maintainer review (maintainers fill this in)
 
-Review checks that the contribution is safe and honestly labelled, not that its positions are good ones.
+Review checks that the contribution is safe and honestly labelled, not that
+its positions are good ones.
 
-- [ ] 4.1 Metadata complete
-- [ ] 4.2 Schema valid (validated independently, not taken from the contributor's word)
+- [ ] 4.1 Details complete
+- [ ] 4.2 Format valid (checked independently, not taken from the contributor's word)
 - [ ] 4.3 Notice present and unmodified
-- [ ] 4.4 No confidential or identifying content (sampled evidence text read)
+- [ ] 4.4 Nothing identifying (sample of the evidence text read)
 - [ ] 4.5 Not held out as advice
 - [ ] No bundle content
-- [ ] Provenance agrees with the document
-- [ ] Licence and sign-off
+- [ ] Provenance record agrees with the playbook
+- [ ] Licence and contributor statement confirmed; confirmation recorded in `provenance.json` (`submission.contributor_statement`)
+- [ ] If anonymous: private record of the submitter kept outside the repository
 - [ ] `provenance.json` `review` block updated for merge
-- [ ] Code owner (General Counsel) approval
+- [ ] Maintainer (code owner) approval

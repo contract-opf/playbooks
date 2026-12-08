@@ -1,7 +1,9 @@
 # Playbook publication policy
 
-First adopted 8 September 2026. Approved by the General Counsel, as
-amended (Part 4.4), 28 October 2026.
+First adopted 8 September 2026. Approved by the maintainers, as amended
+(Part 4.4), 28 October 2026. Amended (Parts 2, 4.4 and 5: anonymous
+authorship) and approved by the maintainers, [DATE — the maintainers fill this
+in on approval].
 
 Every playbook published in this repository carries the notice in Part 1 and
 the metadata in Part 2. Contributions are reviewed against Part 4.
@@ -49,7 +51,7 @@ authorship, age, and jurisdiction protects nobody.
 
 | Field | Why it is required |
 |---|---|
-| **Author / originating organization** | Whose positions these are. A playbook with no owner cannot be evaluated. |
+| **Author / originating organization** | Whose positions these are. A playbook with no owner cannot be evaluated. The author may be anonymous (see below). |
 | **Intended agreement type** | What it is for. Executing a playbook against the wrong agreement type produces confident nonsense. |
 | **Intended user** | Which side of the deal, and in what role. Positions are directional. |
 | **Jurisdictional scope** | The jurisdictions the positions were written for, and any they are known not to suit. |
@@ -61,6 +63,14 @@ authorship, age, and jurisdiction protects nobody.
 
 An adapted playbook must additionally name the playbook it was adapted from and
 state what was changed.
+
+**Anonymous authorship.** A playbook may be published with the author shown as
+"Anonymous contributor", naming neither the contributor nor the originating
+organization. It may carry a short, optional, non-identifying description of
+the organization (for example its sector, a broad size band, and which side it
+usually takes). It is not ownerless: the maintainers keep a private record of
+who submitted it, for corrections, takedown and accountability. That record is
+never published.
 
 ## Part 3 — Licensing, and what it does not do
 
@@ -95,6 +105,8 @@ See the [CC BY 4.0 legal code](https://creativecommons.org/licenses/by/4.0/legal
    addresses, contact details, or institution-specific names. Verbatim
    precedent from the publisher's own executed agreements is permitted once it
    has been de-identified so that no counterparty can be identified from it.
+   For an anonymous playbook, the same applies to the contributor and the
+   originating organization.
 5. **Not held out as advice** — the contribution's own framing does not
    contradict Part 1.
 
@@ -107,6 +119,7 @@ substance, and the review policy should never be described as if they were.
 - A playbook derived from agreements the contributor cannot lawfully publish
   positions from.
 - A playbook that identifies counterparties, directly or by folder, filename,
-  or example text.
+  or example text, or that identifies the contributor or originating
+  organization of an anonymous playbook.
 - A playbook presented as generally applicable legal guidance rather than as
   one organization's positions.

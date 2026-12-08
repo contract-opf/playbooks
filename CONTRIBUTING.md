@@ -1,192 +1,250 @@
 # Contributing a playbook
 
-> **DRAFT — pending GC sign-off.** Contributions are not accepted until
-> [CONTRIBUTION-POLICY.md](CONTRIBUTION-POLICY.md) is approved.
+We are looking for example playbooks, and you do not need any technical skill
+to contribute one. Tell us you are interested and the maintainers will work
+through it with you.
 
-This repository publishes negotiation playbooks in the
-[Open Playbook Format (OPF)](https://github.com/contract-opf/opf). Two
-documents govern it:
+Two documents set the rules:
 
-- [PLAYBOOK-POLICY.md](PLAYBOOK-POLICY.md): the notice, metadata and review
-  policy every published playbook meets.
 - [CONTRIBUTION-POLICY.md](CONTRIBUTION-POLICY.md): the terms you accept by
-  contributing, including your warranties.
+  contributing, including the contributor statement you confirm.
+- [PLAYBOOK-POLICY.md](PLAYBOOK-POLICY.md): what every published playbook
+  must carry, and what the maintainers check before publishing.
 
-Read both before you open a pull request. This file is the practical guide.
+This guide explains the practical steps. Most contributors only need the
+first five sections. The appendix at the end is for technical contributors
+who want to prepare a submission themselves.
 
-## Who may contribute
+## 1. Talk to us
 
-Anyone with a GitHub account, provided that:
+Write to the maintainers at `CONTACT-ADDRESS-TBD`. Tell us, in general terms,
+what type of agreement you have negotiated and roughly how many. Do not send
+any agreements or confidential material at this stage.
 
-- you have the right to publish the playbook under CC BY 4.0. If it records an
-  organization's positions, or is derived from an organization's agreements,
-  that organization has authorized you to publish it;
-- you can make every warranty in CONTRIBUTION-POLICY.md section 3.
+If you use GitHub, you can instead open a
+[request to contribute a playbook](https://github.com/contract-opf/playbooks/issues/new?template=contribute-a-playbook.yml).
+GitHub requests are public and show your account name, so write to us instead
+if you want to stay anonymous.
 
-You may contribute under a pseudonym. The GitHub account that opens the pull
-request is accountable for the warranties.
+## 2. What happens next
 
-## What a submission must contain
+1. **We agree the scope.** Which agreement type, which side you usually take,
+   and whether you want to be named or anonymous.
+2. **We build your private playbook.** The project's tools read a set of your
+   negotiated agreements (the signed copies and the drafts exchanged along the
+   way) and build a playbook from them: for each clause, what you usually sign,
+   what you have conceded, and what you have refused, each point tied to the
+   agreement it came from. This full version is yours to keep and use. It is
+   never published.
+3. **We prepare the public version.** From the private playbook, the
+   project's tools and a review assisted by the maintainers produce a separate,
+   de-identified version for publication. Section 3 explains what the tools do
+   and what still has to be checked by people.
+4. **You check it and confirm.** You read the public version and confirm the
+   contributor statement (section 4), including that it contains nothing that
+   identifies anyone you negotiated with or, if you are anonymous, you or your
+   organization.
+5. **We review and publish.** The maintainers review it against
+   PLAYBOOK-POLICY.md and publish it on this project's website.
 
-One directory per playbook, under `playbooks/<slug>/`, where `<slug>` is
-lower-case words joined by hyphens, naming the agreement type and the side
-(for example `mutual-nda-discloser`). It must not name a counterparty.
+**Where your agreements go.** The tools run on a computer you control. Some
+steps use an AI model (Anthropic's Claude) through your own Claude account,
+which means parts of your agreements are sent to that service. Check that your
+organization's policies allow this, as you would for any AI tool. If you would
+like the maintainers to handle any part of the work themselves, we will agree
+how, and on what terms, before you share anything.
+
+## 3. What the tools do, and what they do not
+
+The project's tools do four things towards a publishable version:
+
+- **Replace counterparty names.** When the agreements are read, the names of
+  the counterparties you list are replaced with neutral labels
+  ("Counterparty-1", "the Institution").
+- **Check for leftover names.** A required check searches the finished
+  playbook for any trace of those listed names.
+- **Remove links to your files.** References to where your documents are
+  stored are removed before publication, and the playbook's summary section is
+  rebuilt after any edit so that it matches the edited text.
+- **Mark the public version.** The published file is marked as the public
+  version of the playbook.
+
+There is no single command that turns a private playbook into a publishable
+one. The tools catch only the names you tell them about. They do not catch
+people's names, addresses, contact details, contract numbers,
+institution-specific names (schools, departments, programs, sites), or
+details that identify someone only in combination. Those are found by reading,
+which the maintainers do with you. The final confirmation that nothing
+identifying remains is yours (contributor statement, 3.5).
+
+## 4. The contributor statement
+
+Before a playbook is published, you confirm the contributor statement once.
+It is set out in full in
+[CONTRIBUTION-POLICY.md section 3](CONTRIBUTION-POLICY.md#3-the-contributor-statement).
+In short, you confirm that you have the right to publish the playbook, that
+nothing forbids it, that it contains no confidential or privileged material
+and nothing identifying, that its details are accurate, and that you license
+it under CC BY 4.0.
+
+You confirm by ticking the box in the submission form or pull request, or by
+writing to the maintainers. The confirmation reads:
+
+> I have read the contribution policy. Each statement in its section 3 is true
+> for this contribution, and I license it under CC BY 4.0.
+
+The maintainers record that you confirmed, how and when, in the playbook's
+provenance record. There is no other paperwork to sign.
+
+## 5. Staying anonymous
+
+You may contribute anonymously. If you do:
+
+- the playbook is credited to "Anonymous contributor", and neither your name
+  nor your organization's is published as its author;
+- the playbook may carry a short, optional description to help readers judge
+  it: a broad sector, a size band, and which side you usually take. You choose
+  whether to include any of it;
+- the maintainers submit the playbook on your behalf, so your GitHub account
+  (if you have one) does not appear;
+- the maintainers keep a private record of who you are and how to reach you,
+  used only for corrections, takedown requests and questions about your
+  contribution. It is never published, and is not disclosed unless the law
+  requires it (CONTRIBUTION-POLICY.md section 5).
+
+Anonymity in the credit line only helps if the playbook's content does not
+point back to you, which is why the review in section 3 also looks for
+details that identify your own organization.
+
+## What the maintainers check
+
+The maintainers check that a playbook is **safe and honestly labelled**, not
+that its positions are good ones (PLAYBOOK-POLICY.md Part 4). Before
+publishing they confirm that:
+
+- the required details are complete: author (or the anonymous description),
+  agreement type, intended user, jurisdiction, dates, source and licence;
+- the playbook is in the published format and opens without error;
+- the PLAYBOOK-POLICY.md Part 1 notice is carried, unmodified;
+- nothing in it identifies a counterparty, or an anonymous contributor or
+  their organization;
+- nothing presents it as general legal advice;
+- the contributor statement has been confirmed and recorded.
+
+## What we cannot accept
+
+- A playbook built from agreements you cannot lawfully publish positions from,
+  or that contains confidential or privileged material.
+- A playbook that identifies a counterparty, directly or in combination,
+  including through its title or file names.
+- A playbook presented as general legal guidance rather than one
+  organization's positions, or with the notice removed or altered.
+- A playbook offered under any licence other than CC BY 4.0, or without a
+  confirmed contributor statement.
+- The source agreements themselves, or any working files from building the
+  playbook. Only the playbook and its details are published.
+
+The maintainers may also decline a contribution for any other reason
+(CONTRIBUTION-POLICY.md section 7).
+
+## Corrections and takedown
+
+Use the
+[Correction or takedown request](https://github.com/contract-opf/playbooks/issues/new?template=correction-or-takedown.yml)
+form. If the request itself would reveal confidential or identifying
+information, write to `CONTACT-ADDRESS-TBD` instead. Response times are in
+CONTRIBUTION-POLICY.md section 6.
+
+---
+
+## Appendix: for technical contributors
+
+This appendix is for contributors who build the playbook themselves with
+[`playbook-engine`](https://github.com/contract-opf/playbook-engine) and
+submit it as a GitHub pull request. Everything above still applies. If you
+want to stay anonymous, send the finished files to the maintainers instead of
+opening a pull request yourself.
+
+### A. What a submission contains
+
+One directory per playbook, `playbooks/<slug>/`. The `<slug>` is lower-case
+words joined by hyphens, naming the agreement type and the side (for example
+`mutual-nda-discloser`), never a counterparty.
 
 | File | Required | What it is |
 |---|---|---|
 | `playbook.opf.json` | yes | The canonical OPF document |
-| `playbook.digest.json` | yes | A copy of the document's `digest` section, byte-identical in content |
-| `provenance.json` | yes | Provenance metadata, valid against [`schema/provenance.schema.json`](schema/provenance.schema.json) |
-| `README.md` | yes | The Part 1 notice, unmodified, then the Part 2 metadata table, then a change history |
+| `playbook.digest.json` | yes | A copy of the document's `digest` section, identical in content |
+| `provenance.json` | yes | The provenance record, valid against [`schema/provenance.schema.json`](schema/provenance.schema.json). The maintainers complete its `submission` and `review` blocks. |
+| `README.md` | yes | The Part 1 notice, unmodified, then the Part 2 details table, then a change history |
 | `index.html` | no | The single-file page from `playbook view bundle`, if you want one published |
 
-Nothing else. In particular, no corpus, no source agreements, no standard-form
-`.docx`, no judge queues or verdict files, and no alias map.
+Nothing else: no corpus, source agreements, standard-form `.docx`, judge
+queues, verdict files or alias map.
 
-### Loadable: the mechanical requirements
+For an anonymous author, `provenance.json` sets `author.kind` to `anonymous`
+and `author.display_name` to `Anonymous contributor`, with only the optional
+`author.context` fields. It never holds a person's or organization's name, an
+e-mail address or a GitHub login. See
+[`schema/examples/provenance.example.json`](schema/examples/provenance.example.json).
+
+### B. Loadable: the mechanical requirements
 
 A playbook is *loadable* when a conformant OPF consumer can read it without
-error. That means:
+error:
 
 1. **OPF 0.6.** `opf_version` is `"0.6"` and the digest's `digest_version` is
-   `"5"`. Earlier versions are not accepted; consumers refuse them.
-2. **Schema-valid.** The document validates against the engine's published
-   schema,
-   [`playbook.schema-0.6.json`](https://contract-opf.github.io/playbook-engine/spec/playbook.schema-0.6.json),
-   and passes the engine's normative checks:
-
-   ```bash
-   playbook validate playbooks/<slug>/playbook.opf.json
-   ```
-
-3. **Digest matches.** The `digest` section equals the reference construction
-   over the document. If you edited any evidence text after compiling
-   (redaction, de-identification), you re-derived the digest, precedent ids
-   and counts afterwards. `playbook validate` rejects a stale digest.
+   `"5"`. Earlier versions are refused.
+2. **Schema-valid.** The document validates against
+   [`playbook.schema-0.6.json`](https://contract-opf.github.io/playbook-engine/spec/playbook.schema-0.6.json)
+   and passes `playbook validate playbooks/<slug>/playbook.opf.json`.
+3. **Digest matches.** The `digest` equals the reference construction over the
+   document. If you edited any evidence text after compiling (redaction,
+   de-identification), re-derive the digest, precedent ids and counts.
+   `playbook validate` rejects a stale digest.
 4. **Hash matches.** `identity.content_hash` and `identity.section_digests`
    are recomputed over the final document, after every edit.
-5. **Provenance agrees with the document.** In `provenance.json`,
-   `opf.opf_version`, `opf.digest_version`, `opf.content_hash`,
-   `agreement_type.id` and `engine.version` equal the corresponding values in
-   `playbook.opf.json`.
+5. **Provenance agrees.** In `provenance.json`, `opf.opf_version`,
+   `opf.digest_version`, `opf.content_hash`, `agreement_type.id` and
+   `engine.version` equal the corresponding values in `playbook.opf.json`.
 
-### Not bundle content
+### C. Not bundle content
 
-OPF carries negotiation knowledge and intent: evidence, posture, floor,
-perspective, de minimis. How a particular deployment *runs* a playbook belongs
-to that deployment's release bundle, not to OPF (see the engine's
+OPF carries negotiation knowledge and intent. How a deployment runs a playbook
+belongs to that deployment, not to OPF (see the engine's
 [OPF ↔ bundle boundary](https://github.com/contract-opf/playbook-engine/blob/main/docs/OPF-BUNDLE-BOUNDARY.md)).
-A submission must contain none of the following, whether at the top level or
-in an `x_*` extension key:
+A submission contains none of the following, at the top level or in an `x_*`
+key: model, retrieval, prompting or threshold settings; an output, leakage or
+redaction contract; release, activation, rollback or quarantine records;
+`corpus.documents[].source_uri` or any other document-system path;
+credentials, hostnames, account identifiers or internal paths.
 
-- model, retrieval, prompting or threshold settings;
-- an output shape, leakage or redaction contract for a deployment;
-- release, sign-off, activation, rollback or quarantine records;
-- `corpus.documents[].source_uri` or any other path or URI into a document
-  system (the OPF spec requires a publisher to strip it);
-- credentials, hostnames, account identifiers or internal paths.
+### D. De-identification steps
 
-### De-identification
+The engine pseudonymizes only the counterparty names registered in
+`provenance.known_entities`, when the corpus is read ("born-safe"), and has no
+command that anonymizes a playbook for public release. Before you submit:
 
-The engine's born-safe pseudonymization replaces only the counterparty names
-you registered, and the engine has no command that anonymizes a playbook for
-public release. Before you submit:
-
-1. Run the engine's residue check (`find_residue`, documented in the
-   `playbook-from-corpus` skill, Step 9) over `playbook.opf.json` and
-   `index.html`. It must report no residue.
-2. Scrub by hand what the residue check does not cover: people's names,
-   e-mail addresses, phone numbers, postal addresses, URLs, file paths,
-   contract numbers, and institution-specific names of schools, departments,
-   programs and sites. Use labelled placeholders (`[name]`, `[address
-   redacted]`, `[redacted]` and so on).
+1. Run the engine's residue check (`find_residue`, in
+   `playbook_engine/entity_registry.py`; documented in the
+   `playbook-from-corpus` skill) over `playbook.opf.json` and `index.html`.
+   It must report no residue.
+2. Scrub by hand what it does not cover: people's names, e-mail addresses,
+   phone numbers, postal addresses, URLs, file paths, contract numbers,
+   institution-specific names, and, for an anonymous contribution, anything
+   naming your own organization or its affiliates. Use labelled placeholders
+   (`[name]`, `[address redacted]`, `[redacted]`).
 3. Use neutral deal ids (`deal-01`, …) and coarsen signing dates to the month.
-4. Re-derive the digest and recompute the content hash (steps 3 and 4 above).
-5. Record what you did in the `anonymization` block of `provenance.json`.
+4. Strip `corpus.documents[].source_uri` (the OPF publication rule) and set
+   `x_publication.profile` to `"public"`.
+5. Re-derive the digest and recompute the content hash (B.3 and B.4).
+6. Record what you did in the `anonymization` block of `provenance.json`.
 
-## The review process
+### E. The pull request
 
-1. **Open a pull request** using the template. Tick every box that applies,
-   and explain any box you cannot tick.
-2. **Mechanical checks.** Metadata completeness, schema validity, digest and
-   hash agreement, provenance agreement, notice present. Until these are
-   automated in CI, a maintainer runs them by hand.
-3. **Maintainer review.** A maintainer reads the README, the provenance
-   record and a sample of the evidence text for identifying content and for
-   framing that holds the playbook out as advice.
-4. **Code owner approval.** [`CODEOWNERS`](.github/CODEOWNERS) assigns every
-   playbook, policy and schema path to the General Counsel. A pull request
-   cannot merge without that approval.
-5. **Merge and publish.** On merge, the playbook appears on the published
-   site. The provenance record's `review` block is updated in the merge.
-
-Review checks that a contribution is **safe and honestly labelled**, not that
-its positions are good ones (PLAYBOOK-POLICY.md Part 4).
-
-### Review checklist
-
-Each item maps to PLAYBOOK-POLICY.md Part 4 or to this file.
-
-- [ ] **4.1 Metadata complete** — every Part 2 field present and plausible in
-      the README; `provenance.json` validates.
-- [ ] **4.2 Schema valid** — `opf_version` 0.6, `digest_version` 5;
-      `playbook validate` passes; digest and content hash recomputed.
-- [ ] **4.3 Notice present** — the Part 1 notice, unmodified, at the top of the
-      README.
-- [ ] **4.4 No confidential or identifying content** — residue check clean;
-      manual scrub done; no counterparty identifiable directly or in
-      combination; slug, file names and commit messages clean.
-- [ ] **4.5 Not held out as advice** — nothing in the README or the posture
-      contradicts Part 1.
-- [ ] **No bundle content** — none of the items listed under *Not bundle
-      content*; no `source_uri`.
-- [ ] **Provenance agrees** — the five fields in *Loadable* step 5 match the
-      document.
-- [ ] **Licence and sign-off** — CC BY 4.0; every commit signed off.
-- [ ] **Adaptations** — if adapted, the source playbook is named and the
-      changes are stated.
-
-## What gets rejected
-
-- A playbook that fails any loadable requirement.
-- A playbook that identifies a counterparty, directly, in combination, or by
-  slug, folder, file name, commit message or example text.
-- A playbook derived from agreements the contributor cannot lawfully publish
-  positions from, or that contains confidential or privileged material.
-- A playbook presented as general legal guidance rather than as one
-  organization's positions, or with the notice removed or altered.
-- A submission that carries deployment or bundle content.
-- A submission with unsigned commits, or offered under any licence other than
-  CC BY 4.0.
-- A submission that includes the corpus, source agreements, judge queues,
-  verdict files or an alias map.
-
-The maintainers may also decline a contribution for any other reason
-(CONTRIBUTION-POLICY.md section 6).
-
-## Corrections and takedown
-
-Open a **Correction or takedown request** issue. If the request itself would
-reveal confidential or identifying information, use the private contact named
-in that form instead of a public issue. Response times are in
-CONTRIBUTION-POLICY.md section 5.
-
-## Sign-off
-
-Every commit must end with a line of the form:
-
-```
-Signed-off-by: Your Name or Pseudonym <address you can be reached at>
-```
-
-`git commit -s` adds it. By adding it you certify that:
-
-> (a) I have read CONTRIBUTION-POLICY.md, and each warranty in its section 3
-> is true for the contribution in this commit; and
->
-> (b) I license the contribution in this commit under CC BY 4.0, and I
-> understand that it, my sign-off and the metadata I supplied are public and
-> may be kept and redistributed indefinitely.
-
-This certificate is modelled on the Developer Certificate of Origin, adapted
-for playbooks.
+Open a pull request using the template, and tick the contributor statement
+box in it. A maintainer runs the mechanical checks independently (until they
+are automated), reads the README, the provenance record and a sample of the
+evidence text, and records the review in `provenance.json`.
+[`CODEOWNERS`](.github/CODEOWNERS) requires a maintainer's approval before
+anything is published.

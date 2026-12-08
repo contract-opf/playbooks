@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://contract-opf.github.io/playbooks/schema/provenance.schema.json",
   "title": "Playbook provenance record",
-  "description": "DRAFT, pending GC sign-off. Per-playbook provenance metadata for a playbook published in contract-opf/playbooks: who it came from, what it is for, which format and engine produced it, under what licence, how it was de-identified, and where it stands in review. One file, provenance.json, sits beside each playbook.opf.json. It carries the PLAYBOOK-POLICY.md Part 2 metadata in machine-readable form; the README carries the same facts for people.",
+  "description": "Per-playbook provenance record for a playbook published in contract-opf/playbooks: whose positions it records (or that the author is anonymous), what it is for, which format and engine produced it, under what licence, how it was de-identified, how the contributor confirmed the contributor statement, and where it stands in review. One file, provenance.json, sits beside each playbook.opf.json. It carries the PLAYBOOK-POLICY.md Part 2 metadata in machine-readable form; the README carries the same facts for people. This record is published, so it never holds the contributor's identity when the author is anonymous: the maintainers keep that in a private record that is never published.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -32,7 +32,10 @@
     "playbook": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["slug", "title"],
+      "required": [
+        "slug",
+        "title"
+      ],
       "properties": {
         "slug": {
           "type": "string",
@@ -40,65 +43,125 @@
           "maxLength": 64,
           "description": "Directory name under playbooks/. Names the agreement type and side, never a counterparty."
         },
-        "title": { "type": "string", "minLength": 1, "maxLength": 200 }
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
       }
     },
     "author": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "display_name", "submitted_by_github"],
-      "description": "Whose positions these are (PLAYBOOK-POLICY.md Part 2, 'Author / originating organization').",
+      "required": [
+        "kind",
+        "display_name"
+      ],
+      "description": "Whose positions these are (PLAYBOOK-POLICY.md Part 2, 'Author / originating organization'). An anonymous author has no name and no organization here; only optional, non-identifying context. Contributor identity (names, e-mail addresses, GitHub accounts) is never recorded in this file.",
       "properties": {
         "kind": {
-          "enum": ["organization", "individual", "pseudonym"],
-          "description": "organization: the positions are a named organization's. individual: a named person's own work. pseudonym: published under a pseudonym."
+          "enum": [
+            "organization",
+            "individual",
+            "anonymous"
+          ],
+          "description": "organization: the positions are a named organization's. individual: a named person's own work. anonymous: neither the contributor nor the organization is named (CONTRIBUTION-POLICY.md section 5)."
         },
         "display_name": {
           "type": "string",
           "minLength": 1,
           "maxLength": 200,
-          "description": "The name shown as author: an organization, a person, or a pseudonym."
-        },
-        "organization_description": {
-          "type": "string",
-          "maxLength": 500,
-          "description": "When the organization is not named, a description of it (sector, size, side) sufficient to evaluate whose positions these are."
-        },
-        "submitted_by_github": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$",
-          "description": "GitHub login of the account that opened the pull request. That account is accountable for the CONTRIBUTION-POLICY.md warranties."
+          "description": "The name shown as author. For an anonymous author it is exactly 'Anonymous contributor'."
         },
         "authorized_by_organization": {
           "type": "boolean",
           "description": "true when the originating organization authorized publication (CONTRIBUTION-POLICY.md 3.1). Required true when kind is organization."
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Optional, non-identifying context that helps a reader evaluate whose positions these are. Every field is optional. Never a name, a place narrower than a country, or anything that singles out one organization.",
+          "properties": {
+            "sector": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "description": "A broad sector, for example 'healthcare services' or 'software'."
+            },
+            "size_band": {
+              "enum": [
+                "fewer-than-50-staff",
+                "50-to-499-staff",
+                "500-to-4999-staff",
+                "5000-or-more-staff",
+                "not-stated"
+              ],
+              "description": "A broad size band."
+            },
+            "usual_side": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300,
+              "description": "Which side the organization usually takes in this type of agreement, for example 'the host facility' or 'the party that discloses more'."
+            }
+          }
         }
       },
       "allOf": [
         {
-          "if": { "properties": { "kind": { "const": "organization" } } },
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "organization"
+              }
+            }
+          },
           "then": {
-            "required": ["authorized_by_organization"],
-            "properties": { "authorized_by_organization": { "const": true } }
+            "required": [
+              "authorized_by_organization"
+            ],
+            "properties": {
+              "authorized_by_organization": {
+                "const": true
+              }
+            }
           }
         },
         {
-          "if": { "properties": { "kind": { "const": "pseudonym" } } },
-          "then": { "required": ["organization_description"] }
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "anonymous"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "display_name": {
+                "const": "Anonymous contributor"
+              }
+            }
+          }
         }
       ]
     },
     "agreement_type": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "name"],
+      "required": [
+        "id",
+        "name"
+      ],
       "properties": {
         "id": {
           "type": "string",
           "minLength": 1,
           "description": "Must equal agreement_type.id in playbook.opf.json."
         },
-        "name": { "type": "string", "minLength": 1 }
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "intended_user": {
@@ -110,7 +173,9 @@
     "jurisdictions": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["written_for"],
+      "required": [
+        "written_for"
+      ],
       "properties": {
         "written_for": {
           "type": "array",
@@ -125,7 +190,10 @@
         "not_suited_for": {
           "type": "array",
           "uniqueItems": true,
-          "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" }
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$"
+          }
         },
         "note": {
           "type": "string",
@@ -142,22 +210,32 @@
     "last_reviewed": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["date", "by_role"],
+      "required": [
+        "date",
+        "by_role"
+      ],
       "description": "When a human last checked the positions. Distinct from current_as_of.",
       "properties": {
-        "date": { "type": "string", "format": "date" },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
         "by_role": {
           "type": "string",
           "minLength": 1,
           "maxLength": 200,
-          "description": "The reviewer's role (for example 'General Counsel of the originating organization'), not their name."
+          "description": "The reviewer's role (for example 'counsel for the originating organization' or 'the maintainers'), never their name."
         }
       }
     },
     "opf": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["opf_version", "digest_version", "content_hash"],
+      "required": [
+        "opf_version",
+        "digest_version",
+        "content_hash"
+      ],
       "properties": {
         "opf_version": {
           "const": "0.6",
@@ -182,10 +260,16 @@
     "engine": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version"],
+      "required": [
+        "name",
+        "version"
+      ],
       "description": "The compiler that produced the document. Must equal compiler.name and compiler.version in playbook.opf.json. For a hand-authored playbook, the tool that last wrote and hashed it.",
       "properties": {
-        "name": { "type": "string", "minLength": 1 },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
         "version": {
           "type": "string",
           "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([-+][0-9A-Za-z.-]+)?$"
@@ -195,19 +279,40 @@
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "corpus_included"],
+      "required": [
+        "kind",
+        "corpus_included"
+      ],
       "description": "Where the positions came from (PLAYBOOK-POLICY.md Part 2, 'Source').",
       "properties": {
-        "kind": { "enum": ["corpus-derived", "authored", "adapted"] },
+        "kind": {
+          "enum": [
+            "corpus-derived",
+            "authored",
+            "adapted"
+          ]
+        },
         "corpus_summary": {
           "type": "object",
           "additionalProperties": false,
           "description": "Counts and period only. Never a counterparty name, file name or path.",
           "properties": {
-            "agreements": { "type": "integer", "minimum": 0 },
-            "versions": { "type": "integer", "minimum": 0 },
-            "signed_from": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" },
-            "signed_to": { "type": "string", "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$" }
+            "agreements": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "versions": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "signed_from": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            },
+            "signed_to": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            }
           }
         },
         "corpus_included": {
@@ -217,11 +322,24 @@
         "adapted_from": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["title", "content_hash", "changes"],
+          "required": [
+            "title",
+            "content_hash",
+            "changes"
+          ],
           "properties": {
-            "title": { "type": "string", "minLength": 1 },
-            "url": { "type": "string", "format": "uri" },
-            "content_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "content_hash": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
             "changes": {
               "type": "string",
               "minLength": 1,
@@ -232,12 +350,32 @@
       },
       "allOf": [
         {
-          "if": { "properties": { "kind": { "const": "adapted" } } },
-          "then": { "required": ["adapted_from"] }
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "adapted"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "adapted_from"
+            ]
+          }
         },
         {
-          "if": { "properties": { "kind": { "const": "corpus-derived" } } },
-          "then": { "required": ["corpus_summary"] }
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "corpus-derived"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "corpus_summary"
+            ]
+          }
         }
       ]
     },
@@ -248,7 +386,10 @@
     "notice": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["part1_notice_unmodified", "policy_version"],
+      "required": [
+        "part1_notice_unmodified",
+        "policy_version"
+      ],
       "properties": {
         "part1_notice_unmodified": {
           "const": true,
@@ -264,7 +405,7 @@
     "anonymization": {
       "type": "object",
       "additionalProperties": false,
-      "description": "The contributor's de-identification attestation (CONTRIBUTION-POLICY.md 3.5). Mirrors what the engine actually provides: born-safe pseudonymization of registered names at ingest, the mandatory residue check, and the OPF publication rules. The engine has no single anonymization command; every step here is an attestation by the contributor, checked by review.",
+      "description": "The de-identification record (CONTRIBUTION-POLICY.md 3.4 and 3.5). It mirrors what the engine actually provides: replacement of registered counterparty names when the agreements are read (born-safe pseudonymization), the mandatory residue check for those names, and the OPF publication rule (strip source paths; rebuild the digest after any edit), plus a manual review for everything the tools do not cover. The engine has no single command that anonymizes a playbook for publication, so every step here is recorded by the maintainers and confirmed by the contributor, not guaranteed by a tool.",
       "required": [
         "publication_profile",
         "counterparties_pseudonymized",
@@ -274,8 +415,9 @@
         "deal_ids_neutral",
         "dates_coarsened_to",
         "derived_sections_recomputed",
-        "attested_by_github",
-        "attested_on"
+        "maintainer_assisted",
+        "contributor_confirmed_nothing_identifying",
+        "recorded_on"
       ],
       "properties": {
         "publication_profile": {
@@ -283,34 +425,63 @@
           "description": "Must equal x_publication.profile in playbook.opf.json."
         },
         "counterparties_pseudonymized": {
-          "enum": ["born-safe-at-ingest", "manual", "not-applicable"],
+          "enum": [
+            "born-safe-at-ingest",
+            "manual",
+            "not-applicable"
+          ],
           "description": "born-safe-at-ingest: counterparties registered in known_entities and aliased Counterparty-N by the engine. manual: replaced by hand. not-applicable: no counterparty text in the document (for example a hand-authored playbook with no evidence)."
         },
         "residue_check": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["tool", "result", "files"],
+          "required": [
+            "tool",
+            "result",
+            "files"
+          ],
           "properties": {
             "tool": {
-              "enum": ["playbook-engine find_residue", "not-applicable"],
+              "enum": [
+                "playbook-engine find_residue",
+                "not-applicable"
+              ],
               "description": "The engine's distinctive-token residue check over registered names."
             },
-            "engine_version": { "type": "string" },
-            "result": { "enum": ["clean", "not-applicable"] },
+            "engine_version": {
+              "type": "string"
+            },
+            "result": {
+              "enum": [
+                "clean",
+                "not-applicable"
+              ]
+            },
             "files": {
               "type": "array",
               "uniqueItems": true,
-              "items": { "enum": ["playbook.opf.json", "playbook.digest.json", "index.html"] }
+              "items": {
+                "enum": [
+                  "playbook.opf.json",
+                  "playbook.digest.json",
+                  "index.html"
+                ]
+              }
             }
           }
         },
         "manual_scrub": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["done", "categories"],
-          "description": "What the residue check does not cover, scrubbed by hand.",
+          "required": [
+            "done",
+            "categories"
+          ],
+          "description": "What the residue check does not cover, reviewed and removed by hand.",
           "properties": {
-            "done": { "const": true },
+            "done": {
+              "const": true
+            },
             "categories": {
               "type": "array",
               "minItems": 1,
@@ -327,14 +498,18 @@
                   "institution-specific-names",
                   "places",
                   "state-specific-statutes",
-                  "own-affiliate-names"
+                  "own-affiliate-names",
+                  "own-organization-identifiers"
                 ]
               }
             },
             "placeholders": {
               "type": "array",
               "uniqueItems": true,
-              "items": { "type": "string", "pattern": "^\\[[^\\]]{1,40}\\]$" },
+              "items": {
+                "type": "string",
+                "pattern": "^\\[[^\\]]{1,40}\\]$"
+              },
               "description": "Labelled placeholders used, for example [name], [address redacted]."
             }
           }
@@ -343,9 +518,16 @@
           "const": true,
           "description": "No corpus.documents[].source_uri or other DMS path remains (OPF spec, publication rule)."
         },
-        "deal_ids_neutral": { "const": true },
+        "deal_ids_neutral": {
+          "const": true
+        },
         "dates_coarsened_to": {
-          "enum": ["month", "quarter", "year", "not-applicable"],
+          "enum": [
+            "month",
+            "quarter",
+            "year",
+            "not-applicable"
+          ],
           "description": "Granularity of signing dates in the published document."
         },
         "derived_sections_recomputed": {
@@ -356,66 +538,162 @@
           "const": true,
           "description": "No model, retrieval, threshold, leakage-contract or release content anywhere in the document, including x_* keys."
         },
-        "attested_by_github": {
-          "type": "string",
-          "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$"
+        "maintainer_assisted": {
+          "type": "boolean",
+          "description": "true when a maintainer took part in the manual review."
         },
-        "attested_on": { "type": "string", "format": "date" }
+        "contributor_confirmed_nothing_identifying": {
+          "const": true,
+          "description": "The contributor confirmed that the version to be published contains nothing that identifies a counterparty or, for an anonymous author, the contributor or their organization (CONTRIBUTION-POLICY.md 3.5)."
+        },
+        "recorded_on": {
+          "type": "string",
+          "format": "date",
+          "description": "Date the maintainers recorded this block."
+        }
       }
     },
     "submission": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["submitted_on", "signed_off", "warranties_accepted"],
+      "required": [
+        "submitted_on",
+        "channel",
+        "contributor_statement",
+        "private_record_kept"
+      ],
       "properties": {
-        "submitted_on": { "type": "string", "format": "date" },
-        "pull_request": { "type": "integer", "minimum": 1 },
-        "signed_off": {
-          "const": true,
-          "description": "Every commit carries a Signed-off-by line (CONTRIBUTING.md, Sign-off)."
-        },
-        "warranties_accepted": {
+        "submitted_on": {
           "type": "string",
-          "format": "date",
-          "description": "Date of the CONTRIBUTION-POLICY.md version whose warranties the contributor gave."
+          "format": "date"
+        },
+        "channel": {
+          "enum": [
+            "through-the-maintainers",
+            "pull-request"
+          ],
+          "description": "through-the-maintainers: the contributor worked with the maintainers, who prepared and submitted the playbook on the contributor's behalf (the usual route, and the only route that keeps an anonymous contributor's GitHub account off the public record). pull-request: the contributor opened the pull request."
+        },
+        "pull_request": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contributor_statement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "confirmed",
+            "method",
+            "confirmed_on",
+            "policy_version"
+          ],
+          "description": "The contributor's one-time confirmation of the contributor statement (CONTRIBUTION-POLICY.md sections 3 and 4), recorded by the maintainers. Records how and when, never who.",
+          "properties": {
+            "confirmed": {
+              "const": true
+            },
+            "method": {
+              "enum": [
+                "form-checkbox",
+                "pull-request-checkbox",
+                "in-writing"
+              ],
+              "description": "How the contributor confirmed: by ticking the box in a submission form or the pull request, or in writing to the maintainers."
+            },
+            "confirmed_on": {
+              "type": "string",
+              "format": "date"
+            },
+            "policy_version": {
+              "type": "string",
+              "format": "date",
+              "description": "Date of the CONTRIBUTION-POLICY.md version whose statement the contributor confirmed."
+            }
+          }
+        },
+        "private_record_kept": {
+          "const": true,
+          "description": "The maintainers hold a private record of who submitted this playbook, for corrections, takedown and accountability. That record is never published and is not part of this file."
         }
       }
     },
     "review": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status"],
+      "required": [
+        "status"
+      ],
       "properties": {
         "status": {
-          "enum": ["submitted", "in-review", "accepted", "rejected", "withdrawn", "corrected", "taken-down"]
+          "enum": [
+            "submitted",
+            "in-review",
+            "accepted",
+            "rejected",
+            "withdrawn",
+            "corrected",
+            "taken-down"
+          ]
         },
-        "approved_by_role": {
+        "approved_by": {
+          "const": "the maintainers",
+          "description": "Who approved publication. Always the maintainers, never a named person."
+        },
+        "approved_on": {
           "type": "string",
-          "description": "Role of the code owner who approved (for example 'General Counsel')."
+          "format": "date"
         },
-        "approved_on": { "type": "string", "format": "date" },
         "checklist": {
           "type": "object",
           "additionalProperties": false,
           "description": "PLAYBOOK-POLICY.md Part 4 items plus the CONTRIBUTING.md additions.",
           "properties": {
-            "metadata_complete": { "type": "boolean" },
-            "schema_valid": { "type": "boolean" },
-            "notice_present": { "type": "boolean" },
-            "no_identifying_content": { "type": "boolean" },
-            "not_held_out_as_advice": { "type": "boolean" },
-            "no_bundle_content": { "type": "boolean" },
-            "provenance_agrees": { "type": "boolean" },
-            "licence_and_signoff": { "type": "boolean" }
+            "metadata_complete": {
+              "type": "boolean"
+            },
+            "schema_valid": {
+              "type": "boolean"
+            },
+            "notice_present": {
+              "type": "boolean"
+            },
+            "no_identifying_content": {
+              "type": "boolean"
+            },
+            "not_held_out_as_advice": {
+              "type": "boolean"
+            },
+            "no_bundle_content": {
+              "type": "boolean"
+            },
+            "provenance_agrees": {
+              "type": "boolean"
+            },
+            "licence_and_contributor_statement": {
+              "type": "boolean"
+            }
           }
         },
-        "notes": { "type": "string", "maxLength": 4000 }
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
       },
       "allOf": [
         {
-          "if": { "properties": { "status": { "const": "accepted" } } },
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          },
           "then": {
-            "required": ["approved_by_role", "approved_on", "checklist"],
+            "required": [
+              "approved_by",
+              "approved_on",
+              "checklist"
+            ],
             "properties": {
               "checklist": {
                 "required": [
@@ -426,17 +704,33 @@
                   "not_held_out_as_advice",
                   "no_bundle_content",
                   "provenance_agrees",
-                  "licence_and_signoff"
+                  "licence_and_contributor_statement"
                 ],
                 "properties": {
-                  "metadata_complete": { "const": true },
-                  "schema_valid": { "const": true },
-                  "notice_present": { "const": true },
-                  "no_identifying_content": { "const": true },
-                  "not_held_out_as_advice": { "const": true },
-                  "no_bundle_content": { "const": true },
-                  "provenance_agrees": { "const": true },
-                  "licence_and_signoff": { "const": true }
+                  "metadata_complete": {
+                    "const": true
+                  },
+                  "schema_valid": {
+                    "const": true
+                  },
+                  "notice_present": {
+                    "const": true
+                  },
+                  "no_identifying_content": {
+                    "const": true
+                  },
+                  "not_held_out_as_advice": {
+                    "const": true
+                  },
+                  "no_bundle_content": {
+                    "const": true
+                  },
+                  "provenance_agrees": {
+                    "const": true
+                  },
+                  "licence_and_contributor_statement": {
+                    "const": true
+                  }
                 }
               }
             }
@@ -450,10 +744,20 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["date", "content_hash", "summary"],
+        "required": [
+          "date",
+          "content_hash",
+          "summary"
+        ],
         "properties": {
-          "date": { "type": "string", "format": "date" },
-          "content_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "content_hash": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          },
           "summary": {
             "type": "string",
             "minLength": 1,

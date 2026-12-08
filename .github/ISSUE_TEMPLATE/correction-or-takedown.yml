@@ -6,20 +6,22 @@ body:
   - type: markdown
     attributes:
       value: |
-        **This issue is public.** Do not include confidential information,
+        **This request is public.** Do not include confidential information,
         counterparty names, people's names, or quotations of the text you want
         removed.
 
-        If describing the problem would itself disclose confidential or
-        identifying information, **do not open this issue.** Write instead to
-        the private contact address: `PRIVATE-CONTACT-TBD`. Say only which
-        playbook, and that you need to report confidential content.
+        If describing the problem would itself reveal confidential or
+        identifying information, **do not use this form.** Write instead to
+        the maintainers at `CONTACT-ADDRESS-TBD`. Say only which playbook, and
+        that you need to report confidential content.
 
-        Response times are in CONTRIBUTION-POLICY.md section 5: acknowledgement
-        within 2 business days; for a credible claim of identifying,
-        confidential or privileged content, removal from the site and the
-        default branch within 5 business days, before the claim is decided;
-        other corrections decided within 30 days.
+        What happens next (CONTRIBUTION-POLICY.md section 6): the maintainers
+        acknowledge your request within 2 business days. If you credibly report
+        that a playbook identifies a counterparty or discloses confidential or
+        privileged material, they remove it from the website and from the
+        current version of the repository within 5 business days, before
+        deciding whether the claim is right. Other corrections are decided
+        within 30 days.
 
         Nothing in this form or in our response is legal advice.
   - type: dropdown
@@ -30,7 +32,8 @@ body:
         - Takedown — the playbook identifies a counterparty
         - Takedown — the playbook contains confidential or privileged material
         - Takedown — the contributor was not authorized to publish it
-        - Correction — metadata is wrong (author, dates, jurisdiction, source, licence)
+        - Takedown — an anonymous playbook identifies its contributor or their organization
+        - Correction — the playbook's details are wrong (author, dates, jurisdiction, source, licence)
         - Correction — the notice is missing or altered
         - Correction — other
     validations:
@@ -39,7 +42,7 @@ body:
     id: playbook
     attributes:
       label: Which playbook?
-      description: The directory name (for example `playbooks/mutual-nda-discloser`) or the published page URL.
+      description: The playbook's title or the web address of its published page.
     validations:
       required: true
   - type: textarea
@@ -47,8 +50,9 @@ body:
     attributes:
       label: Where in the playbook?
       description: >-
-        Point to the location without quoting it: a clause type, a deal id
-        (`deal-07`), a precedent id, or a JSON path. Do not paste the text.
+        Point to the place without quoting it: for example the clause heading
+        and the deal number shown on the page (such as "Indemnification,
+        deal-07"). Do not paste the text.
     validations:
       required: true
   - type: textarea

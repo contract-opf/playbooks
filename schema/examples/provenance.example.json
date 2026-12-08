@@ -5,10 +5,13 @@
     "title": "Mutual NDA — Negotiation Playbook (discloser side)"
   },
   "author": {
-    "kind": "pseudonym",
-    "display_name": "Example Contributor",
-    "organization_description": "A US mid-market software company negotiating mutual NDAs with prospective customers and partners, as the party that discloses more.",
-    "submitted_by_github": "example-contributor"
+    "kind": "anonymous",
+    "display_name": "Anonymous contributor",
+    "context": {
+      "sector": "software",
+      "size_band": "500-to-4999-staff",
+      "usual_side": "The party that discloses more, usually on its own form."
+    }
   },
   "agreement_type": {
     "id": "mutual-nda",
@@ -16,14 +19,18 @@
   },
   "intended_user": "The party expected to disclose more, reviewing the other side's draft or defending its own form. Read from the recipient's side, the positions invert.",
   "jurisdictions": {
-    "written_for": ["US"],
-    "not_suited_for": ["GB"],
+    "written_for": [
+      "US"
+    ],
+    "not_suited_for": [
+      "GB"
+    ],
     "note": "Most agreements in the corpus choose Delaware or New York law. The positions assume US trade-secret law and are not written for any non-US jurisdiction."
   },
   "current_as_of": "2026-09",
   "last_reviewed": {
     "date": "2026-11-20",
-    "by_role": "General Counsel of the originating organization"
+    "by_role": "counsel for the originating organization"
   },
   "opf": {
     "opf_version": "0.6",
@@ -56,7 +63,10 @@
       "tool": "playbook-engine find_residue",
       "engine_version": "2.0.0",
       "result": "clean",
-      "files": ["playbook.opf.json", "index.html"]
+      "files": [
+        "playbook.opf.json",
+        "index.html"
+      ]
     },
     "manual_scrub": {
       "done": true,
@@ -67,22 +77,34 @@
         "postal-addresses",
         "urls",
         "file-paths",
-        "contract-numbers"
+        "contract-numbers",
+        "own-organization-identifiers"
       ],
-      "placeholders": ["[name]", "[address redacted]", "[redacted]"]
+      "placeholders": [
+        "[name]",
+        "[address redacted]",
+        "[redacted]"
+      ]
     },
     "source_uri_stripped": true,
     "deal_ids_neutral": true,
     "dates_coarsened_to": "month",
     "derived_sections_recomputed": true,
     "no_bundle_content": true,
-    "attested_by_github": "example-contributor",
-    "attested_on": "2026-11-21"
+    "maintainer_assisted": true,
+    "contributor_confirmed_nothing_identifying": true,
+    "recorded_on": "2026-11-21"
   },
   "submission": {
     "submitted_on": "2026-11-21",
-    "signed_off": true,
-    "warranties_accepted": "2026-12-07"
+    "channel": "through-the-maintainers",
+    "contributor_statement": {
+      "confirmed": true,
+      "method": "in-writing",
+      "confirmed_on": "2026-11-21",
+      "policy_version": "2026-12-08"
+    },
+    "private_record_kept": true
   },
   "review": {
     "status": "submitted"

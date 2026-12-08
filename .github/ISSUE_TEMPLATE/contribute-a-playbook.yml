@@ -1,0 +1,68 @@
+name: I'd like to contribute a playbook
+description: Tell the maintainers you are interested. No technical knowledge needed, and nothing confidential is asked for.
+title: "[contribute] "
+labels: ["contribution-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This form only starts a conversation. The maintainers will
+        get back to you and work through the rest with you.
+
+        **This request is public**, and it shows your GitHub account name.
+        Do not name your organization, any counterparty or any person here,
+        and do not attach agreements.
+
+        **Want to stay anonymous?** Do not use this form. Write to the
+        maintainers at `CONTACT-ADDRESS-TBD` instead.
+
+        How contributing works, and what you keep: see
+        [CONTRIBUTING.md](https://github.com/contract-opf/playbooks/blob/main/CONTRIBUTING.md).
+  - type: textarea
+    id: agreement-type
+    attributes:
+      label: What type of agreement?
+      description: In general terms, for example "mutual NDAs", "SaaS subscription agreements", "clinical placement agreements".
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Roughly how many negotiated agreements of that type do you have?
+      options:
+        - Fewer than 10
+        - 10 to 30
+        - 31 to 100
+        - More than 100
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: side
+    attributes:
+      label: Which side do you usually take?
+      description: For example "the customer", "the party that discloses more", "the host facility". Optional.
+  - type: dropdown
+    id: credit
+    attributes:
+      label: How would you like to be credited?
+      description: You can change your mind before anything is published.
+      options:
+        - Anonymously (please continue the conversation privately)
+        - Named, as an organization
+        - Named, as an individual
+        - Not sure yet
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Anything else you would like to ask or tell us?
+      description: Optional. Keep it general; this request is public.
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you submit
+      options:
+        - label: This request names no organization, counterparty or person, and contains nothing confidential.
+          required: true

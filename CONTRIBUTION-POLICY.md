@@ -1,147 +1,184 @@
 # Contribution policy
 
-> **DRAFT — pending GC sign-off.** This text has no effect until the General
-> Counsel approves it and this banner is replaced by an approval line.
+Approved by the maintainers, [DATE — the maintainers fill this in on approval].
 
-This policy governs every contribution to this repository: a new playbook, a
-new version of one, a correction, or a change to its metadata. It sits beside
-[PLAYBOOK-POLICY.md](PLAYBOOK-POLICY.md), which governs what a published
-playbook must carry. Where the two differ, PLAYBOOK-POLICY.md governs the
-published playbook and this policy governs the contributor.
+This policy sets the terms for every contribution to this project: a new
+playbook, a new version of one, a correction, or a change to a playbook's
+details. It sits beside [PLAYBOOK-POLICY.md](PLAYBOOK-POLICY.md), which says
+what every published playbook must carry. Where the two differ,
+PLAYBOOK-POLICY.md governs the published playbook and this policy governs the
+contributor.
 
-By opening a pull request that adds or changes a playbook, you accept this
-policy.
+You accept this policy when you submit a contribution, whether you work
+through the maintainers or submit it yourself on GitHub.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) explains the practical steps.
 
 ## 1. Not legal advice
 
-1.1 Nothing in this repository is legal advice. A playbook records one
+1.1 Nothing in this project is legal advice. A playbook records one
 organization's negotiating positions for one type of agreement. It is not a
 recommendation to anyone else.
 
-1.2 Contributing, reviewing, merging, reading, or using a playbook creates no
-attorney–client relationship between anyone. That includes the contributor,
-the originating organization, the maintainers, and any reader.
+1.2 Contributing, reviewing, publishing, reading or using a playbook creates
+no attorney–client relationship between anyone. That includes the
+contributor, the originating organization, the maintainers and every reader.
 
-1.3 Maintainers review a contribution for safety and honest labelling only. A
-merge is not an opinion that a playbook's positions are sound, current, or
-suitable for any transaction or jurisdiction.
+1.3 The maintainers review a contribution for safety and honest labelling
+only. Publishing a playbook is not an opinion that its positions are sound,
+current, or suitable for any transaction or jurisdiction.
 
 ## 2. Attorney review is mandatory
 
-2.1 A playbook, and any output produced by executing one, must be reviewed
-and approved by a qualified attorney before it is relied on or sent to a
+2.1 A playbook, and anything produced by using one, must be reviewed and
+approved by a qualified attorney before it is relied on or sent to a
 counterparty.
 
 2.2 Every playbook carries the notice in Part 1 of PLAYBOOK-POLICY.md,
-unmodified. A contribution that removes, weakens, or contradicts it is
-rejected.
+unmodified. A contribution that removes, weakens or contradicts that notice is
+not accepted.
 
-## 3. Your warranties
+## 3. The contributor statement
 
-By submitting a contribution, you warrant that each of the following is true
-when you submit it:
+When you submit a contribution, you confirm that each of the following is
+true:
 
 3.1 **Right to share.** You have the right to publish the contribution under
-CC BY 4.0. If it records an organization's positions or is derived from an
+CC BY 4.0. If it records an organization's positions, or is built from an
 organization's agreements, that organization has authorized you to publish it.
 
-3.2 **Lawfully derived.** No agreement, confidentiality obligation, court
-order, or law forbids publishing the positions or the text in the
-contribution.
+3.2 **Lawfully derived.** No agreement, duty of confidentiality, court order
+or law forbids publishing the positions or the text in the contribution.
 
 3.3 **No confidential or privileged material.** The contribution contains no
-confidential information of any person, and no material protected by
-attorney–client privilege or as attorney work product. Publishing it waives
-no privilege.
+confidential information of any person, and nothing protected by
+attorney–client privilege or as attorney work product. Publishing it waives no
+privilege.
 
-3.4 **No counterparty-identifying content.** Nothing in the contribution
-identifies a counterparty, directly or in combination. That covers names,
-people, addresses, contact details, institution-specific names, contract
-numbers, file names, folder names, document identifiers, and source paths.
+3.4 **Nothing that identifies a counterparty.** Nothing in the contribution
+identifies a counterparty, directly or in combination with other details.
+That includes names, people, addresses, contact details, institution-specific
+names, contract numbers, and the names or locations of files and folders. If
+you contribute anonymously, the same applies to you and your own
+organization.
 
-3.5 **Anonymization attestation.** The provenance record's
-`anonymization` block is accurate. You ran the checks it says you ran, on the
-exact files you submitted, and they found nothing you did not then remove.
+3.5 **You have checked the published version.** You have reviewed the
+version to be published, with the project's tools and with the maintainers'
+help, and it contains nothing described in 3.4. The tools assist that review;
+they do not replace it, and this confirmation is yours.
 
-3.6 **No deployment content.** The contribution contains no model policy,
-prompts or thresholds of a deployment, output or leakage contract, release or
-activation record, credential, or internal system path.
+3.6 **No system settings or secrets.** The contribution contains no settings
+or instructions for running the playbook inside a particular system, and no
+passwords, access keys or internal system addresses.
 
-3.7 **Accurate metadata.** The metadata required by Part 2 of
-PLAYBOOK-POLICY.md and the provenance record are true and complete.
+3.7 **Accurate details.** The details PLAYBOOK-POLICY.md Part 2 requires
+(author, agreement type, intended user, jurisdiction, dates, source, licence)
+and the playbook's provenance record are true and complete. For an anonymous
+contribution, "author" means the anonymous description in section 5.
 
 3.8 **Your own work.** Any text you did not write or derive yourself is
-identified, with its source and licence, and that licence permits
-publication under CC BY 4.0.
+identified, with its source and licence, and that licence permits publication
+under CC BY 4.0.
 
-If any warranty stops being true after you submit, you must tell the
-maintainers promptly through the correction and takedown process in
-section 5.
+If any of these stops being true after you submit, tell the maintainers
+promptly, through the correction and takedown process in section 6.
 
-## 4. Licence and sign-off
+## 4. Licence, and how you confirm
 
 4.1 You license your contribution under the Creative Commons Attribution 4.0
-International License (CC BY 4.0), the licence of this repository.
+International License (CC BY 4.0), the licence of this project. Contributions
+come in under the same licence they go out under. There is no separate
+contributor licence agreement, and you give no indemnity.
 
-4.2 Every commit in your pull request carries a sign-off line:
+4.2 You confirm the contributor statement once, for each contribution, in one
+of these ways:
 
-```
-Signed-off-by: Your Name or Pseudonym <address you can be reached at>
-```
+- by ticking the confirmation box in the submission form or the pull request;
+  or
+- by writing to the maintainers.
 
-The sign-off certifies that you have read this policy and that the
-warranties in section 3 are true for that commit. The certificate is set out
-in [CONTRIBUTING.md](CONTRIBUTING.md#sign-off).
+The confirmation reads: *"I have read the contribution policy. Each statement
+in its section 3 is true for this contribution, and I license it under CC BY
+4.0."*
 
-4.3 You may sign off under a pseudonym. The GitHub account that opens the
-pull request is the account accountable for the warranties.
+4.3 The maintainers record that you confirmed, how, and on what date, in the
+playbook's provenance record (the published file of facts about the
+playbook). That record says how and when you confirmed, never who you are.
 
-## 5. Corrections and takedown
+## 5. Anonymous contributions
 
-5.1 Anyone may ask for a correction or takedown. Use the
-**Correction or takedown request** issue form. If the request itself would
-disclose confidential or identifying information, do not put it in a public
-issue. Use the private contact address named in that form instead.
+5.1 You may contribute anonymously. If you do, the maintainers will not
+publish your name or your organization's name as the author. The playbook is
+credited to "Anonymous contributor".
 
-5.2 The maintainers acknowledge a request within **2 business days**.
+5.2 An anonymous playbook may carry a short description that helps readers
+judge whose positions these are, for example the sector, a broad size band,
+and which side the organization usually takes. Every part of that description
+is optional, and it never includes anything that would identify you or your
+organization.
 
-5.3 If a request credibly says that a playbook identifies a counterparty or
+5.3 CC BY 4.0 lets a licensor choose how it is credited, and ask that a
+credit be removed (CC BY 4.0, §3(a)(1)(A)(i) and §3(a)(3)). Choosing to
+contribute anonymously is that choice.
+
+5.4 **The private record.** The maintainers keep a private record of who
+submitted each playbook and how to reach them. It is used only to handle
+corrections, takedown requests and questions about the contribution, and to
+hold the contributor accountable for the contributor statement. It is never
+published, and the maintainers will not disclose it unless the law requires
+them to.
+
+5.5 Pull requests on GitHub are public and show the account that opens them.
+To stay anonymous, work through the maintainers, who will submit the playbook
+on your behalf.
+
+## 6. Corrections and takedown
+
+6.1 Anyone may ask for a correction or takedown, using the **Correction or
+takedown request** form on GitHub. If the request itself would reveal
+confidential or identifying information, do not use the public form. Write to
+the maintainers at `CONTACT-ADDRESS-TBD` instead.
+
+6.2 The maintainers acknowledge a request within **2 business days**.
+
+6.3 If a request credibly says that a playbook identifies a counterparty, or
 discloses confidential or privileged material, the maintainers remove the
-affected playbook from the published site and the default branch within
-**5 business days**, before deciding whether the claim is right. Removal from
-git history is done where the maintainers consider it necessary.
+affected playbook from the published website and from the current version of
+the repository within **5 business days**, before deciding whether the claim
+is right. The repository also keeps a history of earlier versions; the
+maintainers remove the playbook from that history too where they consider it
+necessary.
 
-5.4 Other corrections are decided within **30 days**. The maintainers may
-correct, annotate, supersede, or remove the playbook.
+6.4 Other corrections are decided within **30 days**. The maintainers may
+correct, annotate, replace or remove the playbook.
 
-5.5 The contributor must cooperate with a correction or takedown that
+6.5 The contributor must cooperate with a correction or takedown that
 concerns their contribution.
 
-5.6 Removal from this repository cannot recall copies already made by
-others. The maintainers do not undertake to pursue them.
+6.6 Removal from this project cannot recall copies others have already made.
+The maintainers do not undertake to pursue them.
 
-## 6. Maintainers' discretion
+## 7. Maintainers' discretion
 
-6.1 The maintainers may decline, remove, or revert any contribution at any
+7.1 The maintainers may decline, remove or withdraw any contribution at any
 time, for any reason or none, and need not give one.
 
-6.2 The maintainers may edit a contribution's metadata, notice, or
-formatting to bring it into line with this policy. They do not edit a
-playbook's positions.
+7.2 The maintainers may edit a contribution's details, notice or formatting to
+bring it into line with this policy. They never edit a playbook's positions.
 
-6.3 The maintainers may amend this policy. An amendment applies to
-contributions submitted after it is merged.
+7.3 The maintainers may amend this policy. An amendment applies to
+contributions submitted after it is published.
 
-## 7. No warranty
+## 8. No warranty
 
-7.1 Every playbook and every other part of this repository is provided as
-is, without warranty of any kind. No warranty is given that a playbook is
+8.1 Every playbook and every other part of this project is provided as is,
+without warranty of any kind. No warranty is given that a playbook is
 current, complete, accurate, lawful in any jurisdiction, or fit for any
 purpose.
 
-7.2 To the extent the law allows, no contributor, originating organization,
-or maintainer is liable for any use of a playbook or of output produced by
-executing one.
+8.2 To the extent the law allows, no contributor, originating organization or
+maintainer is liable for any use of a playbook or of anything produced by
+using one.
 
-7.3 Section 5 of CC BY 4.0 (disclaimer of warranties and limitation of
+8.3 Section 5 of CC BY 4.0 (disclaimer of warranties and limitation of
 liability) applies to every contribution in addition to this section.
