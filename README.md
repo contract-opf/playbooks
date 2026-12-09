@@ -159,7 +159,8 @@ signed.
 |---|---|
 | [`index.html`](https://contract-opf.github.io/playbooks/) | The single-file playbook page: the Playbook and Evidence views per clause, with the canonical JSON embedded |
 | `playbook.opf.json` | The canonical OPF 0.6 document (`agreement_type.id` `educational-affiliation`): evidence (the per-deal precedent record and verified absences), the digest, the manifest and dossiers, the corpus audit trail and the content hash |
-| `LICENSE` | CC BY 4.0, with the full legal code |
+| `LICENSE` | The full legal code of CC BY 4.0 |
+| `NOTICE` | Copyright, what the licence covers, and the notice a redistributor must keep |
 | `playbook.digest.json` | A convenience copy of the document's `digest` section (`digest_version` 5, about 37K tokens): the compact model-facing projection. The canonical copy is inside `playbook.opf.json`. |
 
 Compiled by [`playbook-engine`](https://github.com/contract-opf/playbook-engine)
